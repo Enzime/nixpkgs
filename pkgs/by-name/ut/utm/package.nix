@@ -4,6 +4,7 @@
   makeWrapper,
   fetchurl,
   stdenvNoCC,
+  nix-update-script,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -36,6 +37,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  # Betas are only marked by the GitHub release's prerelease flag
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--use-github-releases" ];
+  };
 
   meta = {
     description = "Full featured system emulator and virtual machine host for iOS and macOS";
