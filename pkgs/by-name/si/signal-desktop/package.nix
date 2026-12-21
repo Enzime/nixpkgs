@@ -130,7 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   patches = [
-    ./force-60-days-expiration.patch
+    # The auto-updater is disabled below, so the "Download updates
+    # automatically" setting does nothing except shorten the build expiration
+    # from 60 to 30 days when unticked. Ignore it for expiration and hide it.
+    ./ignore-auto-download-update-setting.patch
   ]
   ++ lib.optional (!withAppleEmojis) (
     # Signal ships the Apple emoji set without a licence and upstream

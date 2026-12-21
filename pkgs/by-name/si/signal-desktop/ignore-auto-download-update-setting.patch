@@ -1,0 +1,41 @@
+--- a/ts/types/Settings.std.ts
++++ b/ts/types/Settings.std.ts
+@@ -59,12 +59,7 @@
+   OS: OSType,
+   appVersion: string
+ ): boolean => {
+-  if (isNotUpdatable(appVersion)) {
+-    return false;
+-  }
+-  return (
+-    OS.isWindows() || (OS.isMacOS() && !OS.isMAS()) || OS.isLinuxAppImage()
+-  );
++  return false;
+ };
+ 
+ export const shouldHideExpiringMessageBody = (
+--- a/ts/util/buildExpiration.std.ts
++++ b/ts/util/buildExpiration.std.ts
+@@ -28,10 +28,7 @@
+   autoDownloadUpdate,
+   logger,
+ }: GetBuildExpirationTimestampOptionsType): number {
+-  const localBuildExpiration =
+-    isNotUpdatable(version) || autoDownloadUpdate
+-      ? packagedBuildExpiration
+-      : packagedBuildExpiration - NO_AUTO_DOWNLOAD_EXPIRATION_REDUCTION;
++  const localBuildExpiration = packagedBuildExpiration;
+ 
+   // Log the expiration date in this selector because it invalidates only
+   // if one of the arguments changes.
+@@ -72,9 +69,7 @@
+     return true;
+   }
+ 
+-  const expirationMs = autoDownloadUpdate
+-    ? UPDATABLE_BUILD_VALID_DURATION
+-    : NO_AUTO_DOWNLOAD_VALID_DURATION;
++  const expirationMs = UPDATABLE_BUILD_VALID_DURATION;
+ 
+   const safeExpirationMs = expirationMs + DAY;
+ 
