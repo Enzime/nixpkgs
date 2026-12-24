@@ -23,6 +23,7 @@
   writeScript,
   writeText,
   xz,
+  zlib,
   zstd,
 
   # ----------------------------
@@ -94,6 +95,7 @@ let
           ${stdenv.cc.libc}/lib/libpthread.so.* \
           ${zstd.out}/lib/libzstd.so.* \
           ${xz.out}/lib/liblzma.so.* \
+          ${zlib.out}/lib/libz.so.* \
           $out/lib
 
         # Copy BusyBox.
